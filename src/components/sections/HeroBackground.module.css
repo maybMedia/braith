@@ -1,0 +1,305 @@
+.background {
+  --pointer-x: 0deg;
+  --pointer-y: 0deg;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(125deg, #f8fafc 8%, #eff6ff 55%, #dbeafe);
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 18%, rgb(37 99 235 / 18%), transparent 48%),
+    radial-gradient(ellipse at 30% 95%, rgb(34 211 238 / 13%), transparent 45%),
+    radial-gradient(ellipse at 100% 85%, rgb(52 211 153 / 12%), transparent 40%);
+}
+
+.perspective {
+  position: absolute;
+  inset: -8%;
+  perspective: 1100px;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--pointer-x)) rotateY(var(--pointer-y));
+  transition: transform 900ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.object {
+  position: absolute;
+  transform-style: preserve-3d;
+  animation: drift 19s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+.background[data-running="true"] .object,
+.background[data-running="true"] .solid,
+.background[data-running="true"] .ring {
+  animation-play-state: running;
+}
+
+/* Six shaded faces give the floating slides real depth as they turn. */
+.solid {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(-32deg) rotateZ(-22deg);
+  animation: turn 28s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(255 255 255 / 30%);
+  background: linear-gradient(140deg, var(--highlight), var(--primary) 65%, var(--shade));
+  backface-visibility: hidden;
+}
+
+.front {
+  transform: translateZ(calc(var(--depth) / 2));
+  box-shadow: inset 0 0 32px rgb(255 255 255 / 16%);
+}
+
+.back {
+  transform: rotateY(180deg) translateZ(calc(var(--depth) / 2));
+}
+
+.right,
+.left {
+  width: var(--depth);
+  left: calc((var(--size) - var(--depth)) / 2);
+  background: linear-gradient(180deg, var(--primary), var(--shade));
+}
+
+.right {
+  transform: rotateY(90deg) translateZ(calc(var(--size) / 2));
+}
+
+.left {
+  transform: rotateY(-90deg) translateZ(calc(var(--size) / 2));
+}
+
+.top,
+.bottom {
+  height: var(--depth);
+  top: calc((var(--size) - var(--depth)) / 2);
+  background: linear-gradient(90deg, var(--highlight), var(--primary));
+}
+
+.top {
+  transform: rotateX(90deg) translateZ(calc(var(--size) / 2));
+}
+
+.bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--size) / 2));
+}
+
+.blueSlide {
+  --size: clamp(180px, 24vw, 370px);
+  --depth: 44px;
+  --highlight: #93c5fd;
+  --shade: #1e3a8a;
+  top: -3%;
+  right: 7%;
+  opacity: 0.65;
+}
+
+.cyanSlide {
+  --size: clamp(130px, 17vw, 260px);
+  --depth: 30px;
+  --highlight: #a5f3fc;
+  --primary: #22d3ee;
+  --shade: #0e7490;
+  right: -5%;
+  bottom: 10%;
+  animation-delay: -8s;
+  animation-duration: 23s;
+  opacity: 0.6;
+}
+
+.cyanSlide .solid {
+  animation-delay: -12s;
+  animation-direction: alternate-reverse;
+}
+
+.smallSlide {
+  --size: clamp(65px, 8vw, 120px);
+  --depth: 22px;
+  --highlight: #bfdbfe;
+  --shade: #1d4ed8;
+  top: 13%;
+  left: 5%;
+  opacity: 0.3;
+  animation-delay: -11s;
+}
+
+.smallSlide .solid {
+  animation-delay: -7s;
+}
+
+.orbit {
+  left: 25%;
+  bottom: -17%;
+  animation-delay: -5s;
+  opacity: 0.55;
+}
+
+.ring {
+  width: clamp(260px, 33vw, 500px);
+  aspect-ratio: 1;
+  border: clamp(18px, 2.5vw, 38px) solid #60a5fa;
+  border-radius: 50%;
+  box-shadow:
+    inset 2px 2px 2px #dbeafe,
+    inset -5px -6px 9px #2563eb,
+    2px 3px 0 #3b82f6,
+    4px 6px 0 #2563eb,
+    6px 9px 0 #1d4ed8,
+    8px 12px 0 #1e40af,
+    20px 30px 35px rgb(30 64 175 / 14%);
+  transform: rotateX(55deg) rotateY(-25deg) rotateZ(-25deg);
+  animation: orbit-turn 32s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+.smallOrbit {
+  top: 7%;
+  left: 46%;
+  opacity: 0.4;
+  animation-delay: -14s;
+}
+
+.smallOrbit .ring {
+  width: clamp(90px, 12vw, 180px);
+  border-width: 12px;
+  animation-delay: -16s;
+}
+
+.sphere,
+.smallSphere {
+  width: clamp(70px, 10vw, 145px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #eff6ff, #93c5fd 24%, #2563eb 60%, #1e3a8a 90%);
+  box-shadow: inset -8px -10px 18px rgb(15 23 42 / 15%), 15px 25px 45px rgb(37 99 235 / 12%);
+}
+
+.sphere {
+  bottom: 16%;
+  left: -2%;
+  opacity: 0.5;
+  animation-delay: -6s;
+}
+
+.smallSphere {
+  width: clamp(28px, 4vw, 58px);
+  top: 38%;
+  right: 43%;
+  background: radial-gradient(circle at 30% 25%, #ecfdf5, #6ee7b7 24%, #34d399 60%, #047857 90%);
+  animation-duration: 16s;
+  animation-delay: -3s;
+  opacity: 0.5;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(248 250 252 / 82%), rgb(248 250 252 / 48%) 43%, transparent 73%);
+}
+
+.motionToggle {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgb(37 99 235 / 15%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 75%);
+  color: #64748b;
+  cursor: pointer;
+  transition: background 200ms, color 200ms;
+}
+
+.motionToggle:hover {
+  color: var(--primary);
+  background: #fff;
+}
+
+.motionToggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+@keyframes drift {
+  from { translate: 0 -14px; }
+  to { translate: 12px 22px; }
+}
+
+@keyframes turn {
+  from { transform: rotateX(-24deg) rotateY(-32deg) rotateZ(-22deg); }
+  to { transform: rotateX(25deg) rotateY(35deg) rotateZ(12deg); }
+}
+
+@keyframes orbit-turn {
+  from { transform: rotateX(55deg) rotateY(-25deg) rotateZ(-25deg); }
+  to { transform: rotateX(25deg) rotateY(25deg) rotateZ(30deg); }
+}
+
+@media (prefers-color-scheme: dark) {
+  .background {
+    background: linear-gradient(125deg, #020617 8%, #0f172a 55%, #172554);
+  }
+
+  .glow {
+    background:
+      radial-gradient(ellipse at 80% 18%, rgb(37 99 235 / 25%), transparent 48%),
+      radial-gradient(ellipse at 30% 95%, rgb(34 211 238 / 9%), transparent 45%),
+      radial-gradient(ellipse at 100% 85%, rgb(52 211 153 / 9%), transparent 40%);
+  }
+
+  .scrim {
+    background: linear-gradient(90deg, rgb(2 6 23 / 85%), rgb(2 6 23 / 55%) 43%, rgb(2 6 23 / 10%) 73%);
+  }
+
+  .motionToggle {
+    color: #94a3b8;
+    border-color: rgb(148 163 184 / 20%);
+    background: rgb(15 23 42 / 75%);
+  }
+
+  .motionToggle:hover {
+    color: #93c5fd;
+    background: #0f172a;
+  }
+}
+
+@media (max-width: 767px) {
+  .blueSlide { top: -1%; right: -12%; opacity: 0.4; }
+  .cyanSlide { bottom: 17%; right: -12%; }
+  .smallSlide, .smallOrbit, .smallSphere { display: none; }
+  .orbit { left: -25%; bottom: 2%; opacity: 0.35; }
+  .sphere { bottom: 42%; left: -8%; }
+  .scrim { background: linear-gradient(180deg, rgb(248 250 252 / 50%), rgb(248 250 252 / 25%)); }
+}
+
+@media (max-width: 767px) and (prefers-color-scheme: dark) {
+  .scrim { background: linear-gradient(180deg, rgb(2 6 23 / 65%), rgb(2 6 23 / 25%)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .object, .solid, .ring { animation: none; }
+  .scene { transform: none; transition: none; }
+  .motionToggle { display: none; }
+}

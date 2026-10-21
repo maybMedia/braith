@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, MousePointerClick, Sparkles, Store } from "lucide-react";
 import { useEffect, useState } from "react";
+import HeroBackground from "./HeroBackground";
 
 const businessTypes = [
   "cafe",
@@ -50,9 +51,8 @@ export default function Hero() {
   }, [currentIndex, displayText, isDeleting]);
 
   return (
-    <section className="relative overflow-hidden lg:mx-auto lg:mt-6 lg:w-[90vw] lg:max-w-560 lg:rounded-4xl lg:border lg:border-slate-200/80 lg:shadow-2xl lg:shadow-slate-900/10 dark:lg:border-slate-800/80 dark:lg:shadow-black/20">
-      <div className="absolute inset-0 -z-10 bg-linear-to-br from-blue-50 via-white to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950" />
-      <div className="absolute inset-0 -z-10 hidden opacity-40 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.15),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(15,23,42,0.08),transparent_30%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.22),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(148,163,184,0.14),transparent_30%)] md:block" />
+    <section className="relative isolate overflow-hidden lg:mx-auto lg:mt-6 lg:w-[90vw] lg:max-w-560 lg:rounded-4xl lg:border lg:border-slate-200/80 lg:shadow-2xl lg:shadow-slate-900/10 dark:lg:border-slate-800/80 dark:lg:shadow-black/20">
+      <HeroBackground />
 
       <div className="container-custom py-24 md:py-32">
         <div className="grid items-center gap-14 lg:grid-cols-2">
