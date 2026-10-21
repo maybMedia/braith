@@ -1,5 +1,14 @@
 export const projects = [
   {
+    title: "McCoy Mows",
+    description:
+      "Lawn care website for a Hills District business, with service details, bold branding, and a free quote enquiry form.",
+    image: "/images/portfolio/mccoy-mows.png",
+    link: "https://www.mccoymows.com/",
+    tag: "Live project",
+    isAnonymised: false,
+  },
+  {
     title: "Riverroom",
     description:
       "Poker tournament and cash game manager with a live clock, buy-in tracking, payment settlements, and player stats.",
