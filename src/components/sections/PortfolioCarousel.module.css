@@ -1,0 +1,42 @@
+.frame {
+  --carousel-edge: #f8fafc;
+  position: relative;
+}
+
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  z-index: 1;
+  width: clamp(1.5rem, 5vw, 4rem);
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.frame::before {
+  left: 0;
+  background: linear-gradient(to right, var(--carousel-edge), transparent);
+  mask-image: linear-gradient(to right, black, transparent);
+}
+
+.frame::after {
+  right: 0;
+  background: linear-gradient(to left, var(--carousel-edge), transparent);
+  mask-image: linear-gradient(to left, black, transparent);
+}
+
+.viewport {
+  scrollbar-width: none;
+}
+
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .frame {
+    --carousel-edge: #020617;
+  }
+}

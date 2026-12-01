@@ -1,5 +1,14 @@
 export const projects = [
   {
+    title: "BarHoppr",
+    description:
+      "Local pub and drink discovery app with an interactive map, drink search, and community ratings and reviews.",
+    image: "/images/portfolio/barhoppr.png",
+    link: "https://barhoppr.vercel.app/",
+    tag: "Live project",
+    isAnonymised: false,
+  },
+  {
     title: "McCoy Mows",
     description:
       "Lawn care website for a Hills District business, with service details, bold branding, and a free quote enquiry form.",
